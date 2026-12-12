@@ -10569,8 +10569,9 @@ function initCosmicGateway() {
     if(seasonChosen||entered) return;
     seasonChosen=true;
     if(hideTimer){ clearTimeout(hideTimer); hideTimer=null; }
-    showSeason(s);
-    applySeason(s);
+    /* failsafe: whatever happens below, the visitor goes home */
+    setTimeout(enterSite,prefersReducedMotion?300:1600);
+    try{ showSeason(s); applySeason(s); }catch(e){}
     seasonsEl.classList.add("chosen");
     gatewayElement.classList.add("season-chosen");
     seasonBtns.forEach(function(b){ b.disabled=true; });
@@ -10622,6 +10623,12 @@ function initCosmicGateway() {
       updateReveal();
     });
     b.addEventListener("click",function(){ chooseSeason(s); });
+  });
+  /* delegated fallback: a click anywhere on a card or Earth chooses,
+     even if a child element or overlay swallows the button handler */
+  if(seasonsEl) seasonsEl.addEventListener("click",function(e){
+    var hit=e.target.closest?e.target.closest("[data-season-choose],[data-earth-season]"):null;
+    if(hit){ chooseSeason(hit.getAttribute("data-season-choose")||hit.getAttribute("data-earth-season")); }
   });
   if(seasonsEl) seasonsEl.addEventListener("click",function(e){
     /* tapping the empty sky puts the card away again */
