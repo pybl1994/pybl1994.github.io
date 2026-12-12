@@ -7279,7 +7279,8 @@ try{
     <!-- Recently tended -->
     <div class="tended" aria-label="Recently added">
       <div class="t-head"><h2 data-i18n="tendedH">Recently tended</h2><span data-i18n="tendedNote">This place grows slowly, so do come back.</span></div>
-      <button type="button" class="update-row" id="updateStory"><span class="when" data-i18n="whenDec12">Dec 12, 2026</span><b data-i18n="upd1t">“Shit, Chocolate, and AI: A Lesson in Taste”</b><span class="desc" data-i18n="upd1d">a new blog post — never confuse shit with chocolato</span></button>
+      <button type="button" class="update-row" id="updateStory"><span class="when" data-i18n="whenDec12">Dec 12, 2026</span><b data-i18n="upd1t">“Look Up This Weekend: The Geminids”</b><span class="desc" data-i18n="upd1d">a short note for this weekend’s meteor shower</span></button>
+      <button type="button" class="update-row" data-open-post="shit-chocolate-ai"><span class="when" data-i18n="whenDec12">Dec 12, 2026</span><b data-i18n="upd1b">“Shit, Chocolate, and AI: A Lesson in Taste”</b><span class="desc" data-i18n="upd1e">a new blog post — never confuse shit with chocolato</span></button>
       <a class="update-row" href="#lab" data-go="lab"><span class="when" data-i18n="whenDec">Dec 2026</span><b data-i18n="upd2t">Differentiation ⇄ integration demo</b><span class="desc" data-i18n="upd2d">cut it small, add it back — now in 1D, 2D &amp; 3D</span></a>
       <button type="button" class="update-row browse-all"><span class="when" data-i18n="whenDec">Dec 2026</span><b data-i18n="upd3t">45 courses across six subjects</b><span class="desc" data-i18n="upd3d">notes, practice with answers, animations and videos</span></button>
     </div>
@@ -7610,8 +7611,10 @@ tendedH:{en:"Recently tended",zh:"最近更新"},
 tendedNote:{en:"This place grows slowly, so do come back.",zh:"这里会慢慢长大，常回来看看。"},
 whenDec:{en:"Dec 2026",zh:"2026年12月"},
 whenDec12:{en:"Dec 12, 2026",zh:"2026年12月12日"},
-upd1t:{en:"“Shit, Chocolate, and AI: A Lesson in Taste”",zh:"《翔、巧克力与 AI：关于品味的一课》"},
-upd1d:{en:"a new blog post — never confuse shit with chocolato",zh:"一篇新的博客——永远别把翔和巧克力搞混"},
+upd1t:{en:"“Look Up This Weekend: The Geminids”",zh:"《这个周末，抬头看看天：双子座流星雨》"},
+upd1b:{en:"“Shit, Chocolate, and AI: A Lesson in Taste”",zh:"《翔、巧克力与 AI：关于品味的一课》"},
+upd1d:{en:"a short note for this weekend\u2019s meteor shower",zh:"为这个周末的流星雨写的一篇短文"},
+upd1e:{en:"a new blog post — never confuse shit with chocolato",zh:"一篇新的博客——永远别把翔和巧克力搞混"},
 upd2t:{en:"Differentiation ⇄ integration demo",zh:"微分 ⇄ 积分演示"},
 upd2d:{en:"cut it small, add it back — now in 1D, 2D & 3D",zh:"切得小小的，再加回去——现在有一维、二维和三维"},
 upd3t:{en:"45 courses across six subjects",zh:"六个学科，共 45 门课程"},
@@ -7944,6 +7947,17 @@ const POST_CATEGORIES = {
   "Stories":"#9E4A3F", "Teaching":"#35507A", "Science":"#4A5578", "Journey":"#55684C"
 };
 const POSTS = [
+  {id:"geminids-2026", cat:"Science", date:"Dec 12, 2026",
+   title:"Look Up This Weekend: The Geminids",
+   excerpt:"The most reliable meteor shower of the year peaks this weekend. No telescope needed — just a dark place, warm clothes, and a little patience.",
+   body:[
+     "Look up this weekend. The Geminid meteor shower — the most reliable of the year — peaks on the night of 13–14 December. In Asia, the night of 14–15 December may be even better.",
+     "No telescope needed. Find a dark place, let your eyes adapt for half an hour, dress warmer than you think you need to, and watch the whole sky rather than one spot. The meteors seem to radiate from near Castor in Gemini, highest around 2 a.m., but they can appear anywhere.",
+     "Under a truly dark sky, NASA expects roughly 40 to 50 meteors an hour. In a city you will see far fewer — mainly the brightest. But those are the ones you remember.",
+     "A small wonder to carry with you: these streaks are not comet dust. They are grains from an asteroid, 3200 Phaethon, burning up about 100 kilometres above us. This year's waxing crescent Moon sets early, leaving the sky dark — a kind year for watching.",
+     "> The little fish wonders what lies beyond the glass. This weekend, the sky answers a little.",
+     "Explore. Learn. Chill — and if you see one, make a wish quietly, then ask yourself where that grain of dust has been travelling, and for how long."
+   ]},
   {id:"shit-chocolate-ai", cat:"Teaching", date:"Dec 12, 2026",
    title:"Shit, Chocolate, and AI: A Lesson in Taste",
    excerpt:"They may look the same, but the taste is very different. On AI, education, and why young people still need to struggle.",
@@ -8036,6 +8050,16 @@ const POSTS = [
 /* ---------- Chinese versions of the posts ---------- */
 const POST_CATEGORY_CHINESE={"Stories":"故事","Teaching":"教学","Science":"科学","Journey":"旅程"};
 const POST_CHINESE={
+"geminids-2026":{titleZh:"这个周末，抬头看看天：双子座流星雨",
+ excerptZh:"一年中最可靠的流星雨将在这个周末达到极大。不需要望远镜——只要一个暗一点的地方、暖和的衣服，和一点耐心。",
+ bodyZh:[
+  "这个周末，抬头看看天。双子座流星雨——一年中最可靠的一场流星雨——将在 12 月 13 日至 14 日夜达到极大。在亚洲，14 日至 15 日夜可能更好。",
+  "不需要望远镜。找一个暗一点的地方，让眼睛适应半小时，穿得比你以为需要的更暖和一些，然后看整片天空，而不是盯着一个点。流星看起来像是从双子座的北河二附近辐射出来的，凌晨 2 点左右位置最高，但它们可能出现在任何地方。",
+  "在真正黑暗的天空下，NASA 预计每小时大约能看到 40 到 50 颗。在城市里能看到的会少得多——主要是最亮的几颗。但记住的往往正是它们。",
+  "带一个小小的好奇心去看：这些光痕不是彗星的尘埃，而是小行星 3200 Phaethon 的尘粒，在我们头顶约 100 公里处燃烧。今年的娥眉月落得早，天空会保持黑暗——对观星者很友好的一年。",
+  "> 鱼缸里的小鱼好奇玻璃之外的世界。这个周末，天空会回答一点点。",
+  "一起探索，一起学习。如果你看到一颗，悄悄许个愿，然后问问自己：那一粒尘埃，已经旅行了多久，又去过哪里？"
+ ]},
 "shit-chocolate-ai":{titleZh:"翔、巧克力与 AI：关于品味的一课",
  excerptZh:"它们看起来可能一样，但味道可差远了。谈 AI、教育，以及为什么年轻人仍然需要亲身挣扎。",
  bodyZh:[
@@ -8535,6 +8559,7 @@ function initNavigation() {
   document.getElementById("postBack").addEventListener("click",showStories);
   document.getElementById("heroStories").addEventListener("click",showStories);
   var _us=document.getElementById("updateStory"); if(_us) _us.addEventListener("click",function(){ openPost(POSTS[0]); });
+  document.querySelectorAll("[data-open-post]").forEach(function(el){ el.addEventListener("click",function(){ var p=POSTS.find(function(x){return x.id===el.getAttribute("data-open-post");}); if(p) openPost(p); }); });
   document.getElementById("viewStories").addEventListener("click",showStories);
   var _tc=document.getElementById("totalCourses"); if(_tc) _tc.textContent=COURSES.length;
   document.getElementById("logoHome").addEventListener("click",function(e){
@@ -9591,11 +9616,35 @@ function initSeasons() {
   var earthMenu=document.getElementById("earthMenu");
   if(earthBtn&&earthMenu){
     var menuOpen=false;
+    /* Keep the menu inside the viewport at any window width.
+       The stylesheet anchors it to the Earth button's right edge,
+       which clips off-screen when the header wraps and the button
+       lands near the left edge (Binghan's 2026-12-12 screenshot,
+       ~1096px wide — above the 900px CSS breakpoint). Measuring
+       after opening and shifting by the overflow works wherever
+       the button ends up, so no breakpoint has to guess right. */
+    function clampMenuToViewport(){
+      earthMenu.style.left="";
+      earthMenu.style.right="";
+      if(!menuOpen) return;
+      var rect=earthMenu.getBoundingClientRect();
+      var wrapRect=earthMenu.parentElement.getBoundingClientRect();
+      var margin=8;
+      if(rect.left<margin){
+        earthMenu.style.right="auto";
+        earthMenu.style.left=(margin-wrapRect.left)+"px";
+      }else if(rect.right>window.innerWidth-margin){
+        earthMenu.style.left="auto";
+        earthMenu.style.right=(wrapRect.right-(window.innerWidth-margin))+"px";
+      }
+    }
     function setMenu(open){
       menuOpen=open;
       earthMenu.className="earth-menu"+(open?" open":"");
       earthBtn.setAttribute("aria-expanded",open?"true":"false");
+      clampMenuToViewport();
     }
+    window.addEventListener("resize",function(){ if(menuOpen) clampMenuToViewport(); });
     earthBtn.addEventListener("click",function(e){ e.stopPropagation(); setMenu(!menuOpen); });
     document.addEventListener("click",function(e){
       if(menuOpen&&!earthMenu.contains(e.target)) setMenu(false);
