@@ -7124,6 +7124,38 @@ try{
   }
 }catch(e){}
 
+/* Failsafe door (2026-12-13): if the main module has not finished
+   starting (slow load, a module error in some browser), clicks on
+   the door / skip / season cards must still let the visitor in.
+   Once main.js sets window.__bfReady, this steps aside. */
+try{
+  document.addEventListener("click",function(e){
+    if(window.__bfReady) return;
+    var t=e.target;
+    var hit=t&&t.closest?t.closest("#cgDoorSound,#cgDoorSilence,#cgSkip,#cgEnter,[data-season-choose],[data-earth-season]"):null;
+    if(!hit) return;
+    if(hit.id==="cgDoorSound"||hit.id==="cgDoorSilence"){
+      /* remember the choice; main.js replays it when ready, and
+         if it never becomes ready, fall through to entering */
+      window.__bfDoorChoice=(hit.id==="cgDoorSound");
+      var door=document.getElementById("cgDoor");
+      if(door) door.classList.add("open");
+      var gw=document.getElementById("cosmicGateway");
+      if(gw) gw.classList.remove("door-closed");
+      setTimeout(function(){
+        if(window.__bfReady) return;
+        if(door) door.style.display="none";
+      },1400);
+      return;
+    }
+    var g=document.getElementById("cosmicGateway");
+    if(g) g.className="gone";
+    document.body.classList.remove("cosmic-lock");
+    try{ window.sessionStorage.setItem("bf-cosmic-entered","1"); }catch(err){}
+    window.scrollTo(0,0);
+  },true);
+}catch(e){}
+
 </script>
 <header>
   <div class="wrap header-in">
@@ -10726,7 +10758,8 @@ function initCosmicGateway() {
   if(rainVideo) rainVideo.pause();
   resize(); onScroll();
   animationFrameId=requestAnimationFrame(frame);
-  if(doorSoundBtn&&doorSoundBtn.focus) doorSoundBtn.focus({preventScroll:true});
+  if(typeof window.__bfDoorChoice==="boolean"){ openDoor(window.__bfDoorChoice); }
+  else if(doorSoundBtn&&doorSoundBtn.focus) doorSoundBtn.focus({preventScroll:true});
   else if(gatewayScrollElement.focus) gatewayScrollElement.focus({preventScroll:true});
   return refreshLanguage;
 }
@@ -10751,16 +10784,20 @@ function initCosmicGateway() {
 
 
 
-/* Start modules in original order. */
-initLanguageToggle();
-initNavigation();
-initPdfModal();
-const refreshCalculusLanguage = initCalculusDemo();
-const refreshSkyLanguage = initSkyCarousel();
-const refreshPaperLanguage = initPaperGallery();
-const seasons = initSeasons();
-initRainBackdrop();
-const refreshGatewayLanguage = initCosmicGateway();
+/* Start modules in original order. Each is isolated: one module
+   failing in a particular browser must not kill the door. */
+function safe(name, fn) {
+  try { return fn(); } catch (e) { if (window.console) console.error(name, e); return undefined; }
+}
+safe('language', initLanguageToggle);
+safe('navigation', initNavigation);
+safe('pdf', initPdfModal);
+const refreshCalculusLanguage = safe('calculus', initCalculusDemo);
+const refreshSkyLanguage = safe('sky', initSkyCarousel);
+const refreshPaperLanguage = safe('papers', initPaperGallery);
+const seasons = safe('seasons', initSeasons) || { refreshLanguage: function () {} };
+safe('rain', initRainBackdrop);
+const refreshGatewayLanguage = safe('gateway', initCosmicGateway);
 
 /* When the language changes, re-render everything dynamic,
    in the same order the original setLang() did. */
@@ -10794,7 +10831,8 @@ registerLanguageRefresh(seasons.refreshLanguage);
 registerLanguageRefresh(refreshAudioLabel);
 
 /* First render, in the visitor's saved language. */
-setLanguage(currentLanguage, false);
+safe('first-render', function () { setLanguage(currentLanguage, false); });
+window.__bfReady = true;
 
 </script>
 <script>(function(){document.querySelectorAll('[data-asset]').forEach(function(el){var v=window.__A[el.getAttribute('data-asset')];if(!v)return;if(el.hasAttribute('src'))el.src=v;if(el.hasAttribute('href'))el.href=v;if(el.hasAttribute('poster'))el.poster=v;});Object.keys(window.__A).forEach(function(k){document.documentElement.style.setProperty('--asset-'+k,'url("'+window.__A[k]+'")');});})();</script></body>
