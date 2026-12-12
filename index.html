@@ -1861,6 +1861,50 @@ nav.main {
   flex-wrap: wrap;
 }
 
+/* Narrow-window header + season menu (2026-12-12 screenshot fix):
+   keep logo/nav/language/season on one row down to ~900px by
+   tightening gaps, and never let the season menu leave the screen. */
+body {
+  overflow-x: clip;
+}
+
+@media (max-width: 1150px) {
+  .header-in {
+    column-gap: 14px;
+  }
+
+  nav.main a {
+    padding: 4px 6px;
+    font-size: 19px;
+  }
+
+  .nav-icon {
+    height: 24px;
+  }
+
+  .logo-text b {
+    font-size: 20px;
+  }
+
+  .logo-text .logo-sub {
+    font-size: 16px;
+  }
+
+  .earth-wrap {
+    margin-left: 4px;
+  }
+}
+
+@media (max-width: 900px) {
+  /* If the season button wraps to the left on very narrow screens,
+     open its menu rightwards from the button instead of off-screen. */
+  .earth-menu {
+    right: auto;
+    left: 0;
+    max-width: calc(100vw - 32px);
+  }
+}
+
 /* ============================================================
    notebook.css
    Coloured-pencil notebook surfaces, language toggle, and the
