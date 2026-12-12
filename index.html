@@ -1849,6 +1849,18 @@ footer.site nav a:hover {
 
 @keyframes rise {from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
+/* Header wrapping (added 2026-12-12 after live test at ~1008px):
+   logo + nav + language toggle + season button can exceed narrow
+   laptop widths; allow the row to wrap instead of overflowing. */
+.header-in {
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+
+nav.main {
+  flex-wrap: wrap;
+}
+
 /* ============================================================
    notebook.css
    Coloured-pencil notebook surfaces, language toggle, and the
