@@ -5049,7 +5049,7 @@ function openPost(p,keepScroll){
       clairAudio.preload="auto";
       clairAudio.loop=true;
       clairAudio.volume=0;
-      clairAudio.src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-asset="43";
+      clairAudio.src=(window.__A[43]);
       playClair();
       fadeClairTo(CLAIR_VOLUME,2400);
     }catch(e){ clairAudio=null; return false; }
