@@ -9602,10 +9602,24 @@ function initSeasons() {
     var base=SEASONS[current].base;
     if(!video||base===loadedBase) return;
     loadedBase=base;
-    video.poster=window.__seasonMedia["assets/images/"+base+"-poster.jpg"];
+    /* literal paths per season, so the single-file bundler can
+       inline them (constructed paths would 404 in the bundle) */
+    var POSTERS={
+      spring:(window.__A[5]),
+      summer:(window.__A[4]),
+      autumn:(window.__A[6]),
+      winter:(window.__A[7])
+    };
+    var VIDEOS={
+      spring:[(window.__A[9]),(window.__A[10])],
+      summer:[(window.__A[11]),(window.__A[12])],
+      autumn:[(window.__A[13]),(window.__A[14])],
+      winter:[(window.__A[15]),(window.__A[16])]
+    };
+    video.poster=POSTERS[current];
     if(saveData){ video.removeAttribute("poster"); video.innerHTML=""; video.load(); return; }
     if(prefersReducedMotion){ video.innerHTML=""; video.load(); return; }
-    video.innerHTML='<source src="'+window.__seasonMedia["assets/video/"+base+".webm"]+'" type="video/webm"><source src="assets/video/'+base+'.mp4" type="video/mp4">';
+    video.innerHTML='<source src="'+VIDEOS[current][0]+'" type="video/webm"><source src="'+VIDEOS[current][1]+'" type="video/mp4">';
     video.load();
     if (rainSyncCallback) rainSyncCallback();
   }
@@ -10543,8 +10557,11 @@ function initCosmicGateway() {
     if(!seasonVideo||prefersReducedMotion||flags.saveData) return;
     var base=seasonBase(s);
     if(!base) return;
-    seasonVideo.poster=window.__seasonMedia["assets/images/"+base+"-poster.jpg"];
-    seasonVideo.innerHTML='<source src="'+window.__seasonMedia["assets/video/"+base+".webm"]+'" type="video/webm"><source src="assets/video/'+base+'.mp4" type="video/mp4">';
+    /* literal paths so the bundler inlines them */
+    var POSTERS={spring:(window.__A[5]),summer:(window.__A[4]),autumn:(window.__A[6]),winter:(window.__A[7])};
+    var VIDEOS={spring:[(window.__A[9]),(window.__A[10])],summer:[(window.__A[11]),(window.__A[12])],autumn:[(window.__A[13]),(window.__A[14])],winter:[(window.__A[15]),(window.__A[16])]};
+    seasonVideo.poster=POSTERS[s];
+    seasonVideo.innerHTML='<source src="'+VIDEOS[s][0]+'" type="video/webm"><source src="'+VIDEOS[s][1]+'" type="video/mp4">';
     seasonVideo.load();
     var pr=seasonVideo.play();
     if(pr&&pr.catch) pr.catch(function(){});
