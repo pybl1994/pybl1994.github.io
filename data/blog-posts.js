@@ -13,6 +13,9 @@ export const POSTS = [
   {id:"robot-or-human", cat:"Teaching", date:"Dec 17, 2026",
    title:"Robot or Human?",
    excerpt:"Who are you beyond the prestige of your university? On passion, passive learning, and becoming more human in the age of AI.",
+   video:"assets/video/robot-or-human.mp4", poster:"assets/images/robot-or-human-poster.jpg",
+   videoCap:"Watch: a narrated watercolour version of this essay (AI-generated visuals and voice).",
+   videoCapZh:"观看：这篇文章的水彩配音版（AI 生成画面与配音）。",
    body:[
      "Who are you beyond the prestige of your university?",
      "Does a prestigious degree really matter that much? Once the prestige of your university fades, what truly defines you—the name on your diploma, or your own abilities, ideas, and creativity? Are you someone who actively defines yourself, or merely a well-trained machine programmed to complete assigned tasks?",
