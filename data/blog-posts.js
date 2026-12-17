@@ -14,7 +14,7 @@ export const POSTS = [
    title:"Robot or Human?",
    excerpt:"Who are you beyond the prestige of your university? On passion, passive learning, and becoming more human in the age of AI.",
    body:[
-     "*Who are you beyond the prestige of your university?*",
+     "Who are you beyond the prestige of your university?",
      "Does a prestigious degree really matter that much? Once the prestige of your university fades, what truly defines you—the name on your diploma, or your own abilities, ideas, and creativity? Are you someone who actively defines yourself, or merely a well-trained machine programmed to complete assigned tasks?",
      "Recently, while helping a student explore potential career paths, I had the opportunity to speak with Tan Han Wei, a senior game designer at Tencent's Lightspeed Studios. He emphasised that academic qualifications are not the determining factor in entering the gaming industry. Practical experience, creativity, and the ability to explore independently are particularly important. Our conversation prompted me to reflect on education itself.",
      "Perhaps you have experienced this yourself, or know someone who has. They followed instructions, achieved excellent grades, and eventually graduated from a prestigious university. Yet when friends ask what they are passionate about, little comes to mind beyond eating, drinking, and entertainment. When an interviewer asks why they are interested in a particular industry, they struggle to demonstrate that interest through any self-initiated projects or independent exploration.",
@@ -110,7 +110,7 @@ export const POSTS = [
      "## The puzzle",
      "Our galaxy holds hundreds of billions of stars, and we now know planets are common — including rocky worlds in the zone where liquid water could exist. If life arises easily and intelligence follows, the sky should not be so quiet. Yet, so far, it is.",
      "## Why I love teaching it",
-     "The Fermi paradox has no settled answer, and that is precisely its gift to a classroom. It lets students practise the real moves of science: estimate honestly, catalogueFilter your assumptions, and notice how a conclusion changes when an assumption does. Whether Earth-like planets can stay habitable — a question I have spent years with — is one small piece of that much larger puzzle.",
+     "The Fermi paradox has no settled answer, and that is precisely its gift to a classroom. It lets students practise the real moves of science: estimate honestly, catalogue your assumptions, and notice how a conclusion changes when an assumption does. Whether Earth-like planets can stay habitable — a question I have spent years with — is one small piece of that much larger puzzle.",
      "> Some questions are valuable not because we can answer them, but because they teach us how to think while we cannot.",
      "Look at the JWST image on this site's home page — the Pillars of Creation, where new stars and, presumably, new worlds are forming right now. Somewhere in a picture like that, the answer may already exist. We just have not heard it yet."
    ]},
@@ -135,7 +135,7 @@ export const POST_CHINESE={
 "robot-or-human":{titleZh:"机器人，还是人？",
  excerptZh:"抛开大学的光环，你是谁？谈热爱、被动学习，以及在人工智能时代变得更像人。",
  bodyZh:[
-  "*抛开大学的光环，你是谁？*",
+  "抛开大学的光环，你是谁？",
   "一纸名校文凭，真的有那么重要吗？当大学的光环褪去，真正定义你的，是毕业证书上的名字，还是你自己的能力、想法与创造力？你是一个主动定义自己的人，还是一台训练有素、只会完成被分配任务的机器？",
   "最近，在帮助一位学生探索未来职业方向时，我有机会与腾讯光子工作室的资深游戏设计师 Tan Han Wei 交谈。他强调，学历并不是进入游戏行业的决定性因素。实践经验、创造力，以及独立探索的能力，才格外重要。这次谈话让我重新思考教育本身。",
   "也许你自己经历过，或认识这样的人：他们听从安排，成绩优异，最终从名校毕业。可当朋友问起他们热爱什么时，除了吃喝玩乐，几乎想不到别的。当面试官问他们为什么对某个行业感兴趣时，他们也很难用自己主动发起的项目或独立探索来证明这份兴趣。",

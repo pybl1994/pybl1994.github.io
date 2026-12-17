@@ -49,7 +49,7 @@ export const COURSES = [
   {s:"chemistry", level:"University", title:"General Chemistry", desc:"Equilibrium, kinetics, electrochemistry and thermodynamics of reactions."},
   {s:"chemistry", level:"University", title:"Organic Chemistry", desc:"Mechanisms, stereochemistry, synthesis and spectroscopy."},
   {s:"chemistry", level:"University", title:"Physical Chemistry", desc:"Quantum chemistry, statistical thermodynamics and kinetics."},
-  {s:"chemistry", level:"University", title:"Analytical & Inorganic Chemistry", desc:"Measurement, separation, coordination compounds and solid catalogueFilter."},
+  {s:"chemistry", level:"University", title:"Analytical & Inorganic Chemistry", desc:"Measurement, separation, coordination compounds and solid-state chemistry."},
   {s:"biology", level:"High School", title:"Cell Biology", desc:"Cell structure, membranes, respiration and photosynthesis."},
   {s:"biology", level:"High School", title:"Genetics & Inheritance", desc:"DNA, genes, Mendelian inheritance and variation."},
   {s:"biology", level:"High School", title:"Ecology & Environment", desc:"Ecosystems, food webs, cycles of matter and human impact."},
