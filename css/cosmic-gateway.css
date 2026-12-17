@@ -1,0 +1,924 @@
+/* ============================================================
+   cosmic-gateway.css
+   Cosmic Gateway entrance: painted scenes, captions, scale ruler,
+   and the two-line door (Enter with sound / Enter in silence).
+   ============================================================ */
+
+
+/* ============================================================
+   Cosmic Gateway — the entrance before the homepage.
+   A hand-painted astronomical atlas plate: midnight indigo,
+   muted violet, soft starlight on delicate paper. Scrolling
+   pushes the camera from the vast universe, into the Milky
+   Way, down to our little corner. The homepage waits behind
+   it, untouched.
+   ============================================================ */
+body.cosmic-lock {
+  overflow: hidden;
+}
+
+/* One atlas, four plates: every scene shares this palette, paper,
+   vignette, focal point and annotation style, so the journey reads
+   as a single painting the camera falls through — never four
+   unrelated pictures. */
+#cosmicGateway {
+  --cg-ink: #F3EDDA;
+  --cg-gold: #E8CD8C;
+  --cg-indigo: #10142B;
+  --cg-violet: #6E5AA8;
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: #10142B;
+  color: #EFE9D8;
+  transition: opacity .9s ease;
+}
+
+#cosmicGateway.leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#cosmicGateway.gone {
+  display: none;
+}
+
+.cg-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  outline: none;
+}
+
+.cg-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* the journey is deliberately long — 800vh of track, so each
+   scene dwells and the camera crosses scales slowly */
+.cg-track {
+  height: 800svh;
+  position: relative;
+}
+
+.cg-stage {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: hidden;
+  transition: transform 1.1s ease;
+  background: radial-gradient(120% 90% at 72% 14%,rgba(128,86,196,.52),transparent 56%),
+    radial-gradient(95% 80% at 14% 84%,rgba(38,96,158,.5),transparent 62%),
+    radial-gradient(75% 58% at 84% 78%,rgba(176,84,128,.34),transparent 64%),
+    radial-gradient(70% 55% at 50% 46%,rgba(52,58,128,.6),transparent 72%),
+    linear-gradient(168deg,#1B2050 0%,#12173C 46%,#0B0E2A 100%);
+}
+
+#cosmicGateway.season-chosen .cg-stage {
+  transform: scale(1.07);
+}
+
+#cosmicGateway.seasons-open .cg-dots {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cg-dots {
+  transition: opacity .4s ease;
+}
+
+/* Binghan's watercolour cosmos, in two layers: the vast universe
+   first — nebula bands and scattered distant galaxies, with one
+   small spiral at the focal point — and that spiral's own
+   painting behind it, grown to fill the sky as the visitor
+   scrolls toward it. The cosmos zooms and melts away as the
+   galaxy takes over, so the fall never cuts. */
+.cg-paint {
+  position: absolute;
+  inset: -4%;
+  z-index: 0;
+  pointer-events: none;
+  background-size: cover;
+  background-repeat: no-repeat;
+  will-change: transform,opacity;
+  filter: saturate(1.09) contrast(1.02);
+}
+
+/* background-position 57% keeps the painting's small galaxy on
+   the focal point at every aspect ratio, portrait included */
+.cg-paint-universe {
+  background-image: url("../assets/images/cosmos-watercolour.jpg");
+  background-position: 57% 42%;
+  transform-origin: 57% 42%;
+}
+
+/* the galaxy is one painted plate, centred on the camera's focal
+   point (57% / 42%) and sized in vmax so it covers portrait and
+   landscape alike without stretching; its mask feathers to fully
+   transparent well inside the plate's own edges, so at Scene 1
+   scale only a small spiral floats in the starfield, and by
+   Scene 2 the feather has grown past the screen and the painting
+   simply is the sky */
+.cg-paint-galaxy {
+  inset: auto;
+  left: calc(57% - 62.5vmax);
+  top: calc(42% - 50vmax);
+  width: 118vmax;
+  height: 100vmax;
+  background-image: url("../assets/images/galaxy-watercolour.jpg");
+  background-position: 52% 44%;
+  transform-origin: 53% 50%;
+  /* screen-blended with a long feather, so the small spiral in
+     Scene 1 melts into the wash instead of showing an oval edge,
+     and the same layer can linger as violet-gold nebula behind
+     the Solar System in Scene 3 */
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(ellipse 52% 52% at 53% 50%,#000 30%,transparent 78%);
+  mask-image: radial-gradient(ellipse 52% 52% at 53% 50%,#000 30%,transparent 78%);
+}
+
+#cgCanvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cg-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: var(--paper);
+  background-size: 180px 180px;
+  opacity: .38;
+  mix-blend-mode: overlay;
+}
+
+/* the shared atlas finish, laid over all four scenes alike —
+   including the season plate — so paper grain, indigo wash and
+   vignette never change when the scene does */
+.cg-atlas {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.cg-atlas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--paper);
+  background-size: 180px 180px;
+  opacity: .5;
+  mix-blend-mode: overlay;
+}
+
+.cg-atlas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(115% 100% at 50% 46%,transparent 56%,rgba(5,7,18,.5) 100%),
+  linear-gradient(180deg,rgba(16,20,43,.20),transparent 22%,transparent 78%,rgba(10,12,32,.30));
+}
+
+.cg-caption {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 15.5dvh;
+  width: min(88vw,720px);
+  transform: translate(-50%,10px);
+  margin: 0;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(25px,3.6vw,36px);
+  line-height: 1.35;
+  letter-spacing: .015em;
+  color: #F3EDDA;
+  text-shadow: 0 1px 18px rgba(8,10,26,.85),0 0 2px rgba(8,10,26,.6);
+}
+
+.cg-caption::before {
+  content: "✦";
+  display: block;
+  font-style: normal;
+  font-size: 13px;
+  color: rgba(216,190,130,.85);
+  margin-bottom: 12px;
+  text-shadow: none;
+}
+
+body[data-lang="zh"] .cg-caption {
+  font-family: var(--hand-zh);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.cg-caption.cg-cap3 {
+  bottom: max(25dvh,212px);
+}
+
+.cg-skip {
+  position: absolute;
+  z-index: 6;
+  top: max(16px,env(safe-area-inset-top,0px));
+  right: 20px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: rgba(239,233,216,.62);
+  font-family: var(--hand);
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1.2;
+  padding: 10px 8px;
+  min-height: 44px;
+  transition: color .25s;
+}
+
+.cg-skip:hover {
+  color: #F3EDDA;
+}
+
+body[data-lang="zh"] .cg-skip {
+  font-family: var(--hand-zh);
+  font-weight: 400;
+}
+
+.cg-lang {
+  position: absolute;
+  z-index: 6;
+  top: max(16px,env(safe-area-inset-top,0px));
+  left: 20px;
+  display: inline-flex;
+  border: 1.4px solid rgba(216,207,184,.4);
+  border-radius: var(--sketch-sm);
+  overflow: hidden;
+  background: rgba(16,20,43,.35);
+}
+
+.cg-lang button {
+  border: 0;
+  background: transparent;
+  color: rgba(239,233,216,.66);
+  font-family: var(--hand);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.2;
+  padding: 8px 14px 9px;
+  cursor: pointer;
+  min-height: 42px;
+  transition: background .2s,color .2s;
+}
+
+.cg-lang button[data-lang-btn="zh"] {
+  font-family: var(--hand-zh);
+  font-weight: 400;
+}
+
+.cg-lang button:hover {
+  color: #F3EDDA;
+}
+
+.cg-lang button[aria-pressed="true"] {
+  background: rgba(239,233,216,.88);
+  color: #232A4E;
+}
+
+.cg-hint {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: max(26px,calc(env(safe-area-inset-bottom,0px) + 18px));
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+  color: rgba(239,233,216,.66);
+}
+
+.cg-hint span {
+  display: block;
+  font-family: var(--hand);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.25;
+  letter-spacing: .04em;
+}
+
+body[data-lang="zh"] .cg-hint span {
+  font-family: var(--hand-zh);
+  font-weight: 400;
+}
+
+.cg-hint i {
+  display: block;
+  width: 1px;
+  height: 44px;
+  margin: 9px auto 0;
+  background: linear-gradient(rgba(239,233,216,0),rgba(239,233,216,.65));
+  position: relative;
+  overflow: visible;
+}
+
+.cg-hint i::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: #EFE9D8;
+  box-shadow: 0 0 8px rgba(239,233,216,.8);
+  animation: cgDrop 2.6s ease-in-out infinite;
+}
+
+.cg-dots {
+  position: absolute;
+  z-index: 5;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cg-dots::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 13px;
+  width: 1px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.cg-dots::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 13px;
+  width: 1px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.cg-dots::before {
+  height: calc(100% - 26px);
+  background: rgba(239,233,216,.18);
+}
+
+.cg-dots::after {
+  height: calc((100% - 26px)*var(--cg-progress,0));
+  background: rgba(232,205,140,.75);
+}
+
+.cg-dots button {
+  position: relative;
+  z-index: 1;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.cg-dots button::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(239,233,216,.34);
+  transition: background .3s,transform .3s;
+}
+
+.cg-dots button:hover::before {
+  background: rgba(239,233,216,.8);
+}
+
+.cg-dots button[aria-current="true"]::before {
+  background: #E8D9AC;
+  transform: scale(1.45);
+}
+
+.cg-enter-wrap {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: max(30px,calc(env(safe-area-inset-bottom,0px) + 22px));
+  transform: translate(-50%,12px);
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .7s ease,transform .7s ease,visibility .7s;
+}
+
+.cg-enter-wrap[hidden] {
+  display: none;
+}
+
+.cg-enter-wrap.ready {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%,0);
+}
+
+.cg-enter-sub {
+  margin: 0 0 13px;
+  white-space: nowrap;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: .06em;
+  color: rgba(239,233,216,.78);
+  text-shadow: 0 1px 12px rgba(8,10,26,.8);
+}
+
+body[data-lang="zh"] .cg-enter-sub {
+  font-family: var(--hand-zh);
+  font-style: normal;
+}
+
+.cg-enter {
+  border: 1.6px solid rgba(232,217,172,.75);
+  border-radius: var(--sketch-sm);
+  background: rgba(20,26,56,.42);
+  color: #F3EDDA;
+  cursor: pointer;
+  white-space: nowrap;
+  max-width: 92vw;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 27px;
+  line-height: 1.2;
+  padding: 10px 38px 13px;
+  min-height: 52px;
+  box-shadow: 2.5px 3px 0 rgba(5,7,18,.4);
+  transition: background .25s,color .25s,border-color .25s,transform .25s;
+}
+
+.cg-enter:hover {
+  background: rgba(239,233,216,.92);
+  color: #232A4E;
+  border-color: rgba(239,233,216,.92);
+  transform: translateY(-1px) rotate(-.3deg);
+}
+
+body[data-lang="zh"] .cg-enter {
+  font-family: var(--hand-zh);
+  font-weight: 400;
+  padding-left: 44px;
+  padding-right: 38px;
+}
+
+.cg-planet-label {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%,-160%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .25s;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.2;
+  color: #F3EDDA;
+  text-shadow: 0 1px 10px rgba(8,10,26,.9);
+  white-space: nowrap;
+}
+
+body[data-lang="zh"] .cg-planet-label {
+  font-family: var(--hand-zh);
+  font-weight: 400;
+}
+
+.cg-planet-label.show {
+  opacity: 1;
+}
+
+/* the atlas scale bar, bottom-left on every plate: a hand-drawn
+   ruler that quietly shortens as the camera falls inward, with
+   the scene's space-and-time scale written beneath it. The four
+   labels crossfade in place; the bar itself never moves. */
+.cg-scale {
+  position: absolute;
+  z-index: 6;
+  left: 24px;
+  bottom: max(22px,calc(env(safe-area-inset-bottom,0px) + 16px));
+  width: min(356px,42vw);
+  pointer-events: none;
+  color: var(--cg-ink);
+  text-shadow: 0 1px 12px rgba(8,10,26,.9),0 0 3px rgba(8,10,26,.75);
+  transition: bottom .65s ease;
+}
+
+.cg-scale-items {
+  position: relative;
+  height: 47px;
+}
+
+.cg-scale-item {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0;
+  will-change: opacity,transform;
+}
+
+.cg-scale-main {
+  display: block;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 18.5px;
+  line-height: 1.28;
+  letter-spacing: .02em;
+  text-wrap: balance;
+}
+
+.cg-scale-no {
+  font-style: normal;
+  color: var(--cg-gold);
+  margin-right: 9px;
+  font-size: 15px;
+  letter-spacing: .08em;
+}
+
+.cg-scale-sub {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--hand);
+  font-weight: 600;
+  font-size: 17.5px;
+  line-height: 1.25;
+  color: rgba(232,205,140,.88);
+}
+
+body[data-lang="zh"] .cg-scale-main {
+  font-family: var(--hand-zh);
+  font-style: normal;
+  font-weight: 400;
+}
+
+body[data-lang="zh"] .cg-scale-sub {
+  font-family: var(--hand-zh);
+  font-weight: 400;
+}
+
+.cg-scale-ruler {
+  display: block;
+  width: min(var(--cg-ruler,176px),100%);
+  height: 12px;
+  margin-top: 5px;
+  overflow: visible;
+  filter: drop-shadow(0 1px 4px rgba(8,10,26,.8));
+}
+
+.cg-scale-ruler path {
+  fill: none;
+  stroke: rgba(243,237,218,.82);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.cg-scale-ruler .tick {
+  stroke: rgba(232,205,140,.9);
+}
+
+@media(max-width:1100px) {
+
+  .cg-scale {
+    width: min(302px,46vw);
+  }
+
+  .cg-scale-main {
+    font-size: 16.5px;
+  }
+
+  body[data-lang="zh"] .cg-scale-main {
+    font-size: 16.5px;
+  }
+
+  .cg-scale-sub {
+    font-size: 16px;
+  }
+
+  body[data-lang="zh"] .cg-scale-sub {
+    font-size: 15.5px;
+  }
+
+  /* keep the bar clear of the centred scroll hint and, once home
+       is in view, lift it above the enter controls */
+  .cg-hint {
+    left: auto;
+    right: 52px;
+    transform: none;
+  }
+
+  #cosmicGateway.cg-home-ready:not(.seasons-open) .cg-scale {
+    bottom: 252px;
+  }
+
+  .cg-caption.cg-cap3 {
+    bottom: max(31dvh,258px);
+  }
+
+}
+
+@media(max-width:640px) {
+
+  .cg-caption {
+    bottom: 17dvh;
+  }
+
+  .cg-caption.cg-cap3 {
+    bottom: max(31dvh,258px);
+  }
+
+  .cg-dots {
+    right: 6px;
+  }
+
+  .cg-skip {
+    right: 12px;
+  }
+
+  .cg-lang {
+    left: 12px;
+  }
+
+  .cg-scale {
+    left: 14px;
+    bottom: max(16px,calc(env(safe-area-inset-bottom,0px) + 12px));
+    width: min(238px,60vw);
+  }
+
+  .cg-scale-items {
+    height: 44px;
+  }
+
+  .cg-scale-main {
+    font-size: 15.5px;
+  }
+
+  body[data-lang="zh"] .cg-scale-main {
+    font-size: 15.5px;
+  }
+
+  .cg-scale-sub {
+    font-size: 15px;
+  }
+
+  body[data-lang="zh"] .cg-scale-sub {
+    font-size: 14.5px;
+  }
+
+  .cg-hint {
+    right: 44px;
+  }
+
+  #cosmicGateway.cg-home-ready:not(.seasons-open) .cg-scale {
+    bottom: 248px;
+  }
+
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+  #cosmicGateway {
+    transition: opacity .4s ease;
+  }
+
+  .cg-hint i::after {
+    animation: none;
+    opacity: .9;
+    transform: translateY(18px);
+  }
+
+  .cg-scale {
+    transition: none;
+  }
+
+}
+
+/* ---------- the door: two lines, nothing else ----------
+   Before the journey, the cosmos painting alone and a single
+   choice — enter with sound, or enter in silence. The overlay
+   covers every other gateway control until the visitor chooses;
+   then it melts away into Scene 1, which is the same painting. */
+#cosmicGateway.door-closed .cg-scroll {
+  overflow: hidden;
+}
+
+.cg-door {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  background: #10142B url("../assets/images/cosmos-watercolour.jpg") 57% 42%/cover no-repeat;
+  transition: opacity 1.15s ease,visibility 1.15s;
+}
+
+.cg-door::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(88% 72% at 50% 50%,rgba(10,12,32,.34),transparent 68%),
+  radial-gradient(118% 102% at 50% 46%,transparent 54%,rgba(5,7,18,.55) 100%),
+  linear-gradient(180deg,rgba(16,20,43,.22),transparent 24%,transparent 76%,rgba(10,12,32,.32));
+}
+
+.cg-door::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--paper);
+  background-size: 180px 180px;
+  opacity: .42;
+  mix-blend-mode: overlay;
+}
+
+.cg-door.open {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cg-door button {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  min-height: 58px;
+  padding: 8px 26px 12px;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(31px,4.6vw,43px);
+  line-height: 1.25;
+  letter-spacing: .02em;
+  color: rgba(243,237,218,.8);
+  text-shadow: 0 1px 20px rgba(8,10,26,.9),0 0 3px rgba(8,10,26,.7);
+  transition: color .35s ease;
+}
+
+body[data-lang="zh"] .cg-door button {
+  font-family: var(--hand-zh);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.cg-door button::after {
+  content: "";
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  bottom: 6px;
+  height: 5px;
+  pointer-events: none;
+  opacity: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 6' preserveAspectRatio='none'%3E%3Cpath d='M2 4 C50 2.4 110 5 198 3' fill='none' stroke='%23E8CD8C' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  transform: scaleX(.55);
+  transform-origin: center;
+  transition: opacity .35s ease,transform .45s ease;
+}
+
+.cg-door button:hover {
+  color: #F7F1DE;
+}
+
+.cg-door button:focus-visible {
+  color: #F7F1DE;
+}
+
+.cg-door button:hover::after {
+  opacity: .95;
+  transform: scaleX(1);
+}
+
+.cg-door button:focus-visible::after {
+  opacity: .95;
+  transform: scaleX(1);
+}
+
+.cg-door button:focus-visible {
+  outline: 1.5px solid rgba(232,205,140,.65);
+  outline-offset: 2px;
+  border-radius: var(--sketch-sm);
+}
+
+/* the little sound switch, bottom-right, once sound was chosen —
+   it stays through the journey and onto the homepage */
+#cgSoundToggle {
+  position: fixed;
+  z-index: 310;
+  right: 18px;
+  bottom: max(18px,calc(env(safe-area-inset-bottom,0px) + var(--bottom-padding,0px) + 12px));
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border: 1.6px solid rgba(216,207,184,.55);
+  border-radius: 48% 52% 55% 45%/52% 46% 54% 48%;
+  background: rgba(20,26,56,.55);
+  color: #F3EDDA;
+  box-shadow: 2px 2.5px 0 rgba(5,7,18,.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity .6s ease,transform .6s ease,visibility .6s,background .25s;
+}
+
+#cgSoundToggle[hidden] {
+  display: none;
+}
+
+#cgSoundToggle.show {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+#cgSoundToggle:hover {
+  background: rgba(32,40,78,.72);
+}
+
+#cgSoundToggle svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+#cgSoundToggle .snd-off {
+  display: none;
+}
+
+#cgSoundToggle[aria-pressed="false"] .snd-on {
+  display: none;
+}
+
+#cgSoundToggle[aria-pressed="false"] .snd-off {
+  display: block;
+}
+
+#cgSoundToggle[aria-pressed="false"] {
+  color: rgba(243,237,218,.55);
+}
+
+@media(max-width:640px) {
+
+  #cgSoundToggle {
+    right: 12px;
+  }
+
+}
+
+/* the music credit, small in the footer */
+.music-credit {
+  font-size: 12.5px;
+}
+
+.music-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(160,140,100,.55);
+  text-underline-offset: 3px;
+}
+
+.music-credit a:hover {
+  color: var(--red-ink);
+}
+
+@keyframes cgDrop {0%{transform:translateY(0);opacity:0}25%{opacity:1}78%{transform:translateY(38px);opacity:1}100%{transform:translateY(42px);opacity:0}}

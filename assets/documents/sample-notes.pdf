@@ -1,0 +1,44 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 986 >>
+stream
+BT /F1 22 Tf 56 760 Td (Lecture Notes \(Sample\)) Tj ET
+BT /F1 11 Tf 56 732 Td (Mr. Liu's Classroom  -  Sample document) Tj ET
+BT /F1 13 Tf 56 700 Td (About this sample) Tj ET
+BT /F1 11 Tf 56 680 Td (This is a placeholder PDF for Mr. Liu's Classroom.) Tj ET
+BT /F1 11 Tf 56 663 Td (Real lecture notes will replace this file course by course.) Tj ET
+BT /F1 13 Tf 56 634 Td (How notes are organised) Tj ET
+BT /F1 11 Tf 56 614 Td (1. Key ideas first - the intuition before the formula.) Tj ET
+BT /F1 11 Tf 56 597 Td (2. Worked examples, step by step.) Tj ET
+BT /F1 11 Tf 56 580 Td (3. Common mistakes and how to avoid them.) Tj ET
+BT /F1 11 Tf 56 563 Td (4. A short checklist to test yourself.) Tj ET
+BT /F1 13 Tf 56 534 Td (First principle) Tj ET
+BT /F1 11 Tf 56 514 Td (Ask: what is changing, what stays the same,) Tj ET
+BT /F1 11 Tf 56 497 Td (and what is the smallest piece I can understand?) Tj ET
+BT /F1 11 Tf 56 468 Td (Replace this dummy document with real notes when ready.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001278 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1348
+%%EOF

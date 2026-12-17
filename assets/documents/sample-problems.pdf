@@ -1,0 +1,45 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1022 >>
+stream
+BT /F1 22 Tf 56 760 Td (Problem Set \(Sample\)) Tj ET
+BT /F1 11 Tf 56 732 Td (Mr. Liu's Classroom  -  Sample document) Tj ET
+BT /F1 13 Tf 56 700 Td (About this sample) Tj ET
+BT /F1 11 Tf 56 680 Td (This is a placeholder problem set for Mr. Liu's Classroom.) Tj ET
+BT /F1 11 Tf 56 663 Td (Real exercises will replace this file course by course.) Tj ET
+BT /F1 13 Tf 56 634 Td (Warm-up) Tj ET
+BT /F1 11 Tf 56 614 Td (Q1. State the key definition in your own words.) Tj ET
+BT /F1 11 Tf 56 597 Td (Q2. Give one everyday example of the idea.) Tj ET
+BT /F1 13 Tf 56 568 Td (Core practice) Tj ET
+BT /F1 11 Tf 56 548 Td (Q3. Solve the standard textbook-style problem.) Tj ET
+BT /F1 11 Tf 56 531 Td (Q4. Explain each step - do not just compute.) Tj ET
+BT /F1 13 Tf 56 502 Td (Challenge) Tj ET
+BT /F1 11 Tf 56 482 Td (Q5. What changes if one condition is removed?) Tj ET
+BT /F1 11 Tf 56 465 Td (Q6. Invent your own problem and solve it.) Tj ET
+BT /F1 11 Tf 56 436 Td (Replace this dummy document with real problems when ready.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001315 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1385
+%%EOF

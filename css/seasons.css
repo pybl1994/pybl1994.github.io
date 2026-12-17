@@ -1,0 +1,1170 @@
+/* ============================================================
+   seasons.css
+   Seasonal palettes and homepage backdrop, Scene 4 season orbit,
+   and gateway responsive rules.
+   ============================================================ */
+
+
+/* ============================================================
+   Seasons — chosen at the gateway, kept on the homepage.
+   Spring petals, summer rain, autumn maple, winter snow:
+   a painted wash + falling watercolor particles behind the
+   words, and a gentle shift of accent colour site-wide.
+   ============================================================ */
+body[data-season="spring"] {
+  --bg: #FAF4EE;
+  --red: #C96F8A;
+  --red-ink: #A34A68;
+  --sage-ink: #5E7A52;
+  --terra: #C96F8A;
+  --terra-ink: #A34A68;
+  --moss: #7FA36B;
+  --moss-ink: #55763F;
+}
+
+body[data-season="autumn"] {
+  --bg: #F8F1E6;
+  --red: #C05A36;
+  --red-ink: #9C4226;
+  --sage-ink: #7A6234;
+  --terra: #C05A36;
+  --terra-ink: #9C4226;
+  --moss: #A8843E;
+  --moss-ink: #7A5E28;
+}
+
+body[data-season="winter"] {
+  --bg: #F1F4F6;
+  --red: #7E93AC;
+  --red-ink: #4E6A8A;
+  --sage-ink: #5C7186;
+  --terra: #7E93AC;
+  --terra-ink: #4E6A8A;
+  --moss: #6E8AA8;
+  --moss-ink: #4E6A8A;
+}
+
+/* the homepage backdrop painting follows the season — Binghan's
+   four watercolour animations, same composition, washed under
+   warm ivory exactly as the summer rain always was */
+body[data-season="spring"] #rainBg {
+  background-color: #E9EEF2;
+  background-image: url("../assets/images/season-spring-sakura-poster.jpg");
+}
+
+body[data-season="autumn"] #rainBg {
+  background-color: #EDEAE2;
+  background-image: url("../assets/images/season-autumn-maple-poster.jpg");
+}
+
+body[data-season="winter"] #rainBg {
+  background-color: #E4EAF0;
+  background-image: url("../assets/images/season-winter-snow-poster.jpg");
+}
+
+body[data-season="spring"] #rainBg video {
+  filter: saturate(.92) contrast(.95) brightness(1.04);
+}
+
+body[data-season="autumn"] #rainBg video {
+  filter: saturate(.95) contrast(.95) brightness(1.03);
+}
+
+body[data-season="winter"] #rainBg video {
+  filter: saturate(.85) contrast(.94) brightness(1.05);
+}
+
+/* small Earth in the navigation — change season any time */
+body>header {
+  z-index: 70;
+}
+
+.earth-wrap {
+  position: relative;
+  flex: none;
+  margin-left: 14px;
+}
+
+.earth-btn {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 4px;
+  border: 1.7px solid rgba(139,156,136,.85);
+  border-radius: 48% 52% 55% 45%/52% 46% 54% 48%;
+  background: rgba(253,249,239,.75);
+  box-shadow: 2px 2.5px 0 rgba(139,156,136,.28);
+  cursor: pointer;
+  transform: rotate(-2deg);
+  transition: transform .2s,background .2s;
+}
+
+.earth-btn:hover {
+  transform: rotate(3deg) scale(1.06);
+  background: #FFFDF4;
+}
+
+.earth-btn svg {
+  width: 32px;
+  height: 32px;
+  display: block;
+}
+
+.earth-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  z-index: 60;
+  width: 248px;
+  padding: 12px 12px 8px;
+  display: none;
+  background: rgba(253,249,239,.97);
+  background-image: var(--paper);
+  border: 1.7px solid var(--pencil,#4A4438);
+  border-radius: var(--sketch);
+  box-shadow: 3.5px 4.5px 0 rgba(92,112,82,.3);
+  transform: rotate(-.4deg);
+}
+
+.earth-menu.open {
+  display: block;
+  animation: earthMenuIn .28s ease both;
+}
+
+.earth-menu h3 {
+  margin: 2px 6px 8px;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--indigo);
+}
+
+body[data-lang="zh"] .earth-menu h3 {
+  font-family: var(--hand-zh);
+  font-weight: 400;
+}
+
+.earth-menu button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 8px 8px 9px;
+  border-radius: var(--sketch-sm);
+  color: var(--ink);
+  min-height: 48px;
+  transition: background .18s;
+}
+
+.earth-menu button:hover {
+  background: rgba(139,156,136,.16);
+}
+
+.earth-menu button:focus-visible {
+  background: rgba(139,156,136,.16);
+}
+
+.earth-menu button[aria-checked="true"] {
+  background: rgba(201,154,60,.16);
+}
+
+.earth-menu .swatch {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 48% 52% 55% 45%/52% 46% 54% 48%;
+  border: 1.4px solid rgba(74,68,56,.5);
+}
+
+.earth-menu .swatch[data-s="spring"] {
+  background: radial-gradient(circle at 32% 30%,#FBDCE6,#F2A9C0 58%,#D97E9C);
+}
+
+.earth-menu .swatch[data-s="summer"] {
+  background: radial-gradient(circle at 32% 30%,#DCEBC8,#8FBE7E 55%,#4E8A5C);
+}
+
+.earth-menu .swatch[data-s="autumn"] {
+  background: radial-gradient(circle at 32% 30%,#F6D9A0,#DE8A4A 55%,#B44A30);
+}
+
+.earth-menu .swatch[data-s="winter"] {
+  background: radial-gradient(circle at 32% 30%,#FFFFFF,#C4D6E8 58%,#7E9CBC);
+}
+
+.earth-menu .s-name {
+  display: block;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.15;
+  color: var(--indigo);
+}
+
+body[data-lang="zh"] .earth-menu .s-name {
+  font-family: var(--hand-zh);
+  font-weight: 400;
+}
+
+.earth-menu .s-sub {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.earth-menu .s-check {
+  margin-left: auto;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--red-ink);
+  opacity: 0;
+}
+
+.earth-menu button[aria-checked="true"] .s-check {
+  opacity: 1;
+}
+
+@media(max-width:760px) {
+
+  .earth-wrap {
+    margin-left: 8px;
+  }
+
+  .earth-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .earth-menu {
+    width: min(248px,86vw);
+  }
+
+}
+
+/* gateway: choose-your-season orbit (Scene 4) */
+.cg-tap-hint {
+  margin: 0 0 4px;
+  font-family: var(--hand);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.25;
+  color: rgba(239,233,216,.72);
+  text-shadow: 0 1px 10px rgba(8,10,26,.8);
+}
+
+body[data-lang="zh"] .cg-tap-hint {
+  font-family: var(--hand-zh);
+  font-weight: 400;
+}
+
+.cg-enter-as-is {
+  display: block;
+  margin: 11px auto 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: rgba(239,233,216,.66);
+  font-family: var(--hand);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.25;
+  padding: 8px 10px;
+  min-height: 42px;
+  transition: color .2s;
+}
+
+.cg-enter-as-is:hover {
+  color: #F3EDDA;
+}
+
+body[data-lang="zh"] .cg-enter-as-is {
+  font-family: var(--hand-zh);
+  font-weight: 400;
+}
+
+.cg-seasons {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow-y: auto;
+  overflow-x: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(.94) translateY(12px);
+  transform-origin: 50% 44%;
+  transition: opacity .9s ease,transform .9s ease,visibility .9s;
+  outline: none;
+  background: radial-gradient(1.6px 1.6px at 12% 22%,rgba(243,237,218,.8),transparent 60%),
+    radial-gradient(1.3px 1.3px at 84% 16%,rgba(243,237,218,.7),transparent 60%),
+    radial-gradient(1.8px 1.8px at 68% 78%,rgba(243,237,218,.65),transparent 60%),
+    radial-gradient(1.2px 1.2px at 26% 84%,rgba(243,237,218,.6),transparent 60%),
+    radial-gradient(1.4px 1.4px at 46% 10%,rgba(243,237,218,.55),transparent 60%),
+    radial-gradient(90% 75% at 50% 46%,rgba(38,46,94,.88) 0%,rgba(23,29,66,.94) 58%,rgba(16,20,43,.97) 100%);
+}
+
+.cg-seasons.open {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1) translateY(0);
+}
+
+/* Scene 4 stands on the same painted plate as Scenes 1–3: the
+   indigo-violet universe wash, same focal point, gold dust over
+   it. A chosen season's landscape crossfades over this base —
+   never replacing the atlas, only weather passing across it. */
+.cg-season-base {
+  position: absolute;
+  inset: -4%;
+  pointer-events: none;
+  opacity: .66;
+  background: url("../assets/images/universe-watercolour.jpg") 50% 42%/cover no-repeat;
+  filter: saturate(1.09) contrast(1.02);
+}
+
+.cg-season-base::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(1.5px 1.5px at 18% 30%,rgba(232,205,140,.85),transparent 60%),
+  radial-gradient(1.2px 1.2px at 76% 24%,rgba(243,237,218,.75),transparent 60%),
+  radial-gradient(1.7px 1.7px at 64% 72%,rgba(232,205,140,.7),transparent 60%),
+  radial-gradient(1.2px 1.2px at 30% 80%,rgba(243,237,218,.65),transparent 60%),
+  radial-gradient(1.3px 1.3px at 88% 58%,rgba(232,205,140,.6),transparent 60%),
+  radial-gradient(60% 48% at 50% 44%,rgba(110,90,168,.28),transparent 72%);
+}
+
+.cg-season-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s ease,transform 1.2s ease;
+}
+
+.cg-seasons[data-preview="spring"] .cg-season-bg[data-s="spring"] {
+  opacity: .92;
+}
+
+.cg-seasons[data-preview="summer"] .cg-season-bg[data-s="summer"] {
+  opacity: .92;
+}
+
+.cg-seasons[data-preview="autumn"] .cg-season-bg[data-s="autumn"] {
+  opacity: .92;
+}
+
+.cg-seasons[data-preview="winter"] .cg-season-bg[data-s="winter"] {
+  opacity: .92;
+}
+
+.cg-seasons.chosen .cg-season-bg {
+  transform: scale(1.08);
+}
+
+.cg-season-bg[data-s="spring"] {
+  background: linear-gradient(180deg,rgba(58,44,86,.30),rgba(36,32,72,.52)),
+  url("../assets/images/season-spring-sakura-poster.jpg") 32% 36%/cover no-repeat,#4A3E66;
+}
+
+.cg-season-bg[data-s="summer"] {
+  background: linear-gradient(180deg,rgba(30,52,66,.34),rgba(24,44,52,.55)),
+  url("../assets/images/season-summer-rain-poster.jpg") 32% 36%/cover no-repeat,#2E4A52;
+}
+
+.cg-season-bg[data-s="autumn"] {
+  background: linear-gradient(180deg,rgba(70,42,58,.30),rgba(44,32,66,.52)),
+  url("../assets/images/season-autumn-maple-poster.jpg") 32% 36%/cover no-repeat,#4E3648;
+}
+
+.cg-season-bg[data-s="winter"] {
+  background: linear-gradient(180deg,rgba(44,60,92,.32),rgba(30,42,74,.54)),
+  url("../assets/images/season-winter-snow-poster.jpg") 32% 36%/cover no-repeat,#3A4E72;
+}
+
+.cg-season-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(115% 100% at 50% 46%,transparent 52%,rgba(8,10,28,.5) 100%);
+}
+
+#cgSeasonVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 32% 36%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .9s ease;
+  filter: saturate(1.06);
+}
+
+.cg-seasons.video-on #cgSeasonVideo {
+  opacity: .86;
+}
+
+.cg-seasons::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg,rgba(24,26,58,.34),rgba(24,26,58,.12) 34%,rgba(24,26,58,.16) 66%,rgba(18,20,48,.44)),var(--paper);
+  background-size: auto,180px 180px;
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+  #cgSeasonVideo {
+    display: none;
+  }
+
+}
+
+/* Scene 4 layout: title / tilted-orbit diagram / note / back are
+   separate rows, and the four cards live INSIDE the orbit box, so
+   nothing can cover the words above or below. */
+.cg-seasons-in {
+  position: relative;
+  z-index: 2;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* bottom room is reserved for the atlas scale bar, so the note
+     and back link always sit clear above it */
+  padding: max(54px,calc(env(safe-area-inset-top,0px) + 46px)) 14px max(92px,calc(env(safe-area-inset-bottom,0px) + 84px));
+}
+
+.cg-seasons h2 {
+  position: relative;
+  z-index: 6;
+  flex: none;
+  margin: 0 0 6px;
+  text-align: center;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(28px,4.2vw,40px);
+  line-height: 1.18;
+  color: #FBF5E2;
+  text-shadow: 0 2px 20px rgba(8,10,26,.85),0 0 3px rgba(8,10,26,.7);
+}
+
+body[data-lang="zh"] .cg-seasons h2 {
+  font-family: var(--hand-zh);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.cg-season-hint {
+  position: relative;
+  z-index: 6;
+  flex: none;
+  margin: 0;
+  text-align: center;
+  font-family: var(--hand);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.3;
+  color: rgba(239,233,216,.8);
+  text-shadow: 0 1px 12px rgba(8,10,26,.9);
+}
+
+body[data-lang="zh"] .cg-season-hint {
+  font-family: var(--hand-zh);
+  font-weight: 400;
+}
+
+.cg-seasons h2::before {
+  content: "✦";
+  display: block;
+  font-style: normal;
+  font-size: 12px;
+  color: rgba(232,205,140,.95);
+  margin-bottom: 5px;
+  text-shadow: none;
+}
+
+/* the orbit box: a wide, perspective stage. The SVG diagram sits in
+   the middle; cards sit on the four sides, clear of the ellipse. */
+.cg-orbit {
+  position: relative;
+  flex: 0 1 auto;
+  margin: auto;
+  width: min(97vw,980px,calc((100dvh - 318px)*1.55));
+  aspect-ratio: 980/632;
+}
+
+.cg-orbit-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.cg-orbit-stage>svg {
+  position: absolute;
+  left: 18%;
+  top: 21%;
+  width: 64%;
+  height: 58%;
+  overflow: visible;
+}
+
+/* the four Earths are the controls: rest a cursor (or a finger, or
+   keyboard focus) on one and its season card floats up beside it */
+.cg-earth-btn {
+  position: absolute;
+  z-index: 2;
+  width: 12.5%;
+  max-width: 118px;
+  aspect-ratio: 1;
+  transform: translate(-50%,-50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cg-earth-btn::before {
+  content: "";
+  position: absolute;
+  inset: 15%;
+  border-radius: 50%;
+  border: 1.7px dashed rgba(232,205,140,0);
+  transition: border-color .3s ease,background .3s ease;
+}
+
+.cg-earth-btn::after {
+  content: "";
+  position: absolute;
+  inset: 15%;
+  border-radius: 50%;
+  border: 1.4px solid rgba(232,205,140,.6);
+  opacity: 0;
+  animation: cgEarthPulse 3.4s ease-out infinite;
+  pointer-events: none;
+}
+
+.cg-earth-btn[data-earth-season="summer"]::after {
+  animation-delay: .85s;
+}
+
+.cg-earth-btn[data-earth-season="autumn"]::after {
+  animation-delay: 1.7s;
+}
+
+.cg-earth-btn[data-earth-season="winter"]::after {
+  animation-delay: 2.55s;
+}
+
+.cg-earth-btn:hover::before {
+  border-color: rgba(232,205,140,.95);
+  background: radial-gradient(circle,rgba(232,205,140,.15),transparent 68%);
+}
+
+.cg-earth-btn:focus-visible::before {
+  border-color: rgba(232,205,140,.95);
+  background: radial-gradient(circle,rgba(232,205,140,.15),transparent 68%);
+}
+
+.cg-earth-btn:focus-visible {
+  outline: none;
+}
+
+.cg-earth-btn[data-earth-season="spring"] {
+  left: 50%;
+  top: 32%;
+}
+
+.cg-earth-btn[data-earth-season="summer"] {
+  left: 24%;
+  top: 50%;
+}
+
+.cg-earth-btn[data-earth-season="autumn"] {
+  left: 50%;
+  top: 68%;
+}
+
+.cg-earth-btn[data-earth-season="winter"] {
+  left: 76%;
+  top: 50%;
+}
+
+/* season cards sleep until their Earth is touched */
+.cg-season-btn {
+  position: absolute;
+  z-index: 3;
+  width: min(176px,18vw,22dvh);
+  padding: 6px 6px 8px;
+  cursor: pointer;
+  text-align: center;
+  background: rgba(252,247,234,.94);
+  background-image: var(--paper);
+  border: 1.7px solid rgba(74,68,56,.75);
+  border-radius: var(--sketch);
+  box-shadow: 3px 4px 0 rgba(8,10,26,.35);
+  color: var(--ink);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .45s ease,transform .45s ease,visibility .45s,box-shadow .3s ease,border-color .3s ease;
+}
+
+.cg-season-btn[data-season-choose="spring"] {
+  left: 50%;
+  top: 2px;
+  transform: translateX(-50%) translateY(14px) rotate(-.7deg) scale(.93);
+}
+
+.cg-season-btn[data-season-choose="autumn"] {
+  left: 50%;
+  bottom: 2px;
+  transform: translateX(-50%) translateY(-14px) rotate(.8deg) scale(.93);
+}
+
+.cg-season-btn[data-season-choose="summer"] {
+  left: 2px;
+  top: 50%;
+  transform: translate(16px,-50%) rotate(-1.1deg) scale(.93);
+}
+
+.cg-season-btn[data-season-choose="winter"] {
+  right: 2px;
+  top: 50%;
+  transform: translate(-16px,-50%) rotate(1deg) scale(.93);
+}
+
+.cg-seasons[data-reveal="spring"] .cg-season-btn[data-season-choose="spring"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.cg-seasons[data-reveal="summer"] .cg-season-btn[data-season-choose="summer"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.cg-seasons[data-reveal="autumn"] .cg-season-btn[data-season-choose="autumn"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.cg-seasons[data-reveal="winter"] .cg-season-btn[data-season-choose="winter"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.cg-seasons[data-reveal="spring"] .cg-season-btn[data-season-choose="spring"] {
+  transform: translateX(-50%) rotate(-.7deg) scale(1);
+}
+
+.cg-seasons[data-reveal="autumn"] .cg-season-btn[data-season-choose="autumn"] {
+  transform: translateX(-50%) rotate(.8deg) scale(1);
+}
+
+.cg-seasons[data-reveal="summer"] .cg-season-btn[data-season-choose="summer"] {
+  transform: translateY(-50%) rotate(-1.1deg) scale(1);
+}
+
+.cg-seasons[data-reveal="winter"] .cg-season-btn[data-season-choose="winter"] {
+  transform: translateY(-50%) rotate(1deg) scale(1);
+}
+
+.cg-season-btn:hover {
+  border-color: #C99A3C;
+  box-shadow: 4px 6px 0 rgba(8,10,26,.4);
+  z-index: 5;
+}
+
+.cg-season-btn:focus-visible {
+  border-color: #C99A3C;
+  box-shadow: 4px 6px 0 rgba(8,10,26,.4);
+  z-index: 5;
+}
+
+.cg-seasons[data-reveal="spring"] .cg-season-btn[data-season-choose="spring"]:hover {
+  transform: translateX(-50%) rotate(-.2deg) scale(1.045);
+}
+
+.cg-seasons[data-reveal="spring"] .cg-season-btn[data-season-choose="spring"]:focus-visible {
+  transform: translateX(-50%) rotate(-.2deg) scale(1.045);
+}
+
+.cg-seasons[data-reveal="autumn"] .cg-season-btn[data-season-choose="autumn"]:hover {
+  transform: translateX(-50%) rotate(.3deg) scale(1.045);
+}
+
+.cg-seasons[data-reveal="autumn"] .cg-season-btn[data-season-choose="autumn"]:focus-visible {
+  transform: translateX(-50%) rotate(.3deg) scale(1.045);
+}
+
+.cg-seasons[data-reveal="summer"] .cg-season-btn[data-season-choose="summer"]:hover {
+  transform: translateY(-50%) rotate(-.4deg) scale(1.045);
+}
+
+.cg-seasons[data-reveal="summer"] .cg-season-btn[data-season-choose="summer"]:focus-visible {
+  transform: translateY(-50%) rotate(-.4deg) scale(1.045);
+}
+
+.cg-seasons[data-reveal="winter"] .cg-season-btn[data-season-choose="winter"]:hover {
+  transform: translateY(-50%) rotate(.4deg) scale(1.045);
+}
+
+.cg-seasons[data-reveal="winter"] .cg-season-btn[data-season-choose="winter"]:focus-visible {
+  transform: translateY(-50%) rotate(.4deg) scale(1.045);
+}
+
+.cg-season-btn .preview {
+  display: block;
+  border-radius: var(--sketch-sm);
+  overflow: hidden;
+  line-height: 0;
+}
+
+.cg-season-btn .preview img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2/1;
+  object-fit: cover;
+  object-position: 30% 34%;
+  display: block;
+}
+
+.cg-season-btn .s-name {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: clamp(18px,2.2vw,22px);
+  line-height: 1.12;
+  color: var(--indigo);
+}
+
+body[data-lang="zh"] .cg-season-btn .s-name {
+  font-family: var(--hand-zh);
+  font-weight: 400;
+}
+
+.cg-season-btn .s-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.38;
+  color: var(--muted);
+}
+
+.cg-season-note {
+  position: relative;
+  z-index: 6;
+  flex: none;
+  margin: 8px 0 0;
+  max-width: 680px;
+  text-align: center;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(16px,2.3vw,19px);
+  line-height: 1.45;
+  color: rgba(243,237,218,.95);
+  text-shadow: 0 1px 14px rgba(8,10,26,.9),0 0 3px rgba(8,10,26,.75);
+}
+
+body[data-lang="zh"] .cg-season-note {
+  font-family: var(--hand-zh);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.cg-season-back {
+  position: relative;
+  z-index: 6;
+  flex: none;
+  margin-top: 2px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: rgba(239,233,216,.78);
+  font-family: var(--hand);
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1.25;
+  padding: 7px 12px;
+  min-height: 42px;
+  transition: color .2s;
+  text-shadow: 0 1px 10px rgba(8,10,26,.85);
+}
+
+.cg-season-back:hover {
+  color: #F3EDDA;
+}
+
+body[data-lang="zh"] .cg-season-back {
+  font-family: var(--hand-zh);
+  font-weight: 400;
+}
+
+@media(max-height:620px) and (min-width:641px) {
+
+  /* short desktop windows: tighten so the whole plate still fits */
+  .cg-seasons-in {
+    padding-top: max(46px,calc(env(safe-area-inset-top,0px) + 40px));
+  }
+
+  .cg-seasons h2 {
+    font-size: 27px;
+    margin-bottom: 2px;
+  }
+
+  .cg-seasons h2::before {
+    margin-bottom: 2px;
+  }
+
+  .cg-orbit {
+    width: min(97vw,calc((100dvh - 276px)*1.55));
+  }
+
+  .cg-season-btn .preview img {
+    aspect-ratio: 2.5/1;
+  }
+
+  .cg-season-btn .s-name {
+    font-size: 17px;
+    margin-top: 4px;
+  }
+
+  .cg-season-btn .s-sub {
+    font-size: 10.5px;
+  }
+
+  .cg-season-note {
+    font-size: 15px;
+    margin-top: 4px;
+  }
+
+  .cg-season-back {
+    min-height: 38px;
+    padding: 4px 12px;
+  }
+
+}
+
+@media(max-width:640px) {
+
+  /* phones: the tilted orbit on top, season cards in a 2x2 grid below —
+     no overlap at any height, and the axis tilt stays legible */
+  .cg-seasons-in {
+    padding: max(52px,calc(env(safe-area-inset-top,0px) + 44px)) 12px max(86px,calc(env(safe-area-inset-bottom,0px) + 78px));
+  }
+
+  .cg-seasons h2 {
+    font-size: 28px;
+    margin-bottom: 4px;
+  }
+
+  body[data-lang="zh"] .cg-seasons h2 {
+    font-size: 31px;
+  }
+
+  .cg-orbit {
+    width: min(100%,560px);
+    aspect-ratio: auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(172px,auto);
+    align-content: center;
+  }
+
+  .cg-orbit-stage {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 620/360;
+  }
+
+  .cg-orbit-stage>svg {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .cg-earth-btn {
+    width: 19%;
+    max-width: 86px;
+  }
+
+  .cg-earth-btn[data-earth-season="spring"] {
+    left: 50%;
+    top: 18.9%;
+  }
+
+  .cg-earth-btn[data-earth-season="summer"] {
+    left: 9.4%;
+    top: 50%;
+  }
+
+  .cg-earth-btn[data-earth-season="autumn"] {
+    left: 50%;
+    top: 81.1%;
+  }
+
+  .cg-earth-btn[data-earth-season="winter"] {
+    left: 90.6%;
+    top: 50%;
+  }
+
+  .cg-season-btn {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    grid-area: 2/1;
+    justify-self: center;
+    align-self: start;
+    width: min(212px,64vw);
+    margin-top: 8px;
+  }
+
+  .cg-season-btn[data-season-choose] {
+    transform: translateY(12px) rotate(-.6deg) scale(.95);
+  }
+
+  .cg-season-btn[data-season-choose="summer"] {
+    transform: translateY(12px) rotate(.6deg) scale(.95);
+  }
+
+  .cg-season-btn[data-season-choose="winter"] {
+    transform: translateY(12px) rotate(.6deg) scale(.95);
+  }
+
+  .cg-seasons[data-reveal="spring"] .cg-season-btn[data-season-choose="spring"] {
+    transform: rotate(-.6deg) scale(1);
+  }
+
+  .cg-seasons[data-reveal="autumn"] .cg-season-btn[data-season-choose="autumn"] {
+    transform: rotate(-.6deg) scale(1);
+  }
+
+  .cg-seasons[data-reveal="summer"] .cg-season-btn[data-season-choose="summer"] {
+    transform: rotate(.6deg) scale(1);
+  }
+
+  .cg-seasons[data-reveal="winter"] .cg-season-btn[data-season-choose="winter"] {
+    transform: rotate(.6deg) scale(1);
+  }
+
+  .cg-season-btn .preview img {
+    aspect-ratio: 2.15/1;
+  }
+
+  .cg-season-btn .s-name {
+    font-size: 19px;
+  }
+
+  .cg-season-btn .s-sub {
+    font-size: 11px;
+  }
+
+  .cg-season-note {
+    font-size: 15.5px;
+    margin-top: 10px;
+  }
+
+}
+
+@media(max-width:640px) and (max-height:720px) {
+
+  .cg-orbit {
+    grid-template-rows: auto minmax(146px,auto);
+  }
+
+  .cg-season-btn {
+    width: min(196px,60vw);
+  }
+
+  .cg-season-btn .preview img {
+    aspect-ratio: 2.7/1;
+  }
+
+  .cg-season-btn .s-name {
+    font-size: 17.5px;
+    margin-top: 4px;
+  }
+
+  .cg-season-btn .s-sub {
+    font-size: 10.5px;
+  }
+
+  .cg-season-note {
+    font-size: 14.5px;
+    margin-top: 7px;
+  }
+
+  .cg-season-back {
+    min-height: 38px;
+    padding: 4px 12px;
+  }
+
+}
+
+/* Ma Shan Zheng in the gateway: fuller brush glyphs than the old
+   grass script, so sizes ease back a touch, spacing and line-height
+   open up — the captions should read like running script on the
+   atlas plate, not signage. */
+body[data-lang="zh"] .cg-caption {
+  font-size: clamp(26px,4vw,36px);
+  letter-spacing: .09em;
+  line-height: 1.7;
+}
+
+body[data-lang="zh"] .cg-skip {
+  font-size: 19px;
+  letter-spacing: .1em;
+}
+
+.cg-lang button[data-lang-btn="zh"] {
+  font-size: 16px;
+  letter-spacing: .09em;
+}
+
+body[data-lang="zh"] .cg-hint span {
+  font-size: 17px;
+  letter-spacing: .18em;
+  line-height: 1.5;
+}
+
+body[data-lang="zh"] .cg-enter-sub {
+  font-size: 18.5px;
+  letter-spacing: .14em;
+}
+
+body[data-lang="zh"] .cg-enter {
+  font-size: 24.5px;
+  letter-spacing: .16em;
+  line-height: 1.45;
+}
+
+body[data-lang="zh"] .cg-planet-label {
+  font-size: 20px;
+  letter-spacing: .1em;
+}
+
+body[data-lang="zh"] .cg-scale-main {
+  font-size: 17px;
+  letter-spacing: .07em;
+  line-height: 1.45;
+}
+
+body[data-lang="zh"] .cg-scale-sub {
+  font-size: 15.5px;
+  letter-spacing: .08em;
+  line-height: 1.45;
+}
+
+body[data-lang="zh"] .cg-door button {
+  font-size: clamp(30px,4.6vw,41px);
+  letter-spacing: .16em;
+  line-height: 1.5;
+}
+
+body[data-lang="zh"] .earth-menu h3 {
+  font-size: 19.5px;
+  letter-spacing: .12em;
+}
+
+body[data-lang="zh"] .earth-menu .s-name {
+  font-size: 18.5px;
+  letter-spacing: .1em;
+  line-height: 1.4;
+}
+
+body[data-lang="zh"] .cg-tap-hint {
+  font-size: 17.5px;
+  letter-spacing: .12em;
+}
+
+body[data-lang="zh"] .cg-enter-as-is {
+  font-size: 17.5px;
+  letter-spacing: .12em;
+}
+
+body[data-lang="zh"] .cg-seasons h2 {
+  font-size: clamp(29px,4.6vw,40px);
+  letter-spacing: .12em;
+  line-height: 1.5;
+}
+
+body[data-lang="zh"] .cg-season-hint {
+  font-size: 17.5px;
+  letter-spacing: .1em;
+}
+
+body[data-lang="zh"] .cg-season-btn .s-name {
+  font-size: clamp(17.5px,2.2vw,21px);
+  letter-spacing: .1em;
+  line-height: 1.35;
+}
+
+body[data-lang="zh"] .cg-season-note {
+  font-size: clamp(16.5px,2.6vw,19.5px);
+  letter-spacing: .08em;
+  line-height: 1.75;
+}
+
+body[data-lang="zh"] .cg-season-back {
+  font-size: 18.5px;
+  letter-spacing: .12em;
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+  .cg-seasons {
+    transition: opacity .35s ease;
+  }
+
+  .cg-season-bg {
+    transition: opacity .35s ease;
+  }
+
+  .cg-season-btn {
+    transition: none;
+  }
+
+  .cg-earth-btn::after {
+    animation: none;
+    opacity: .4;
+    transform: scale(1);
+  }
+
+  .cg-seasons {
+    transform: none;
+  }
+
+  #cosmicGateway.season-chosen .cg-stage {
+    transform: none;
+  }
+
+}
+
+@keyframes earthMenuIn {from{opacity:0;transform:translateY(-6px) rotate(-.4deg)}to{opacity:1;transform:rotate(-.4deg)}}
+
+@keyframes cgEarthPulse {0%{transform:scale(.84);opacity:0}32%{opacity:.55}100%{transform:scale(1.2);opacity:0}}
