@@ -188,7 +188,7 @@ var DEMO_CHINESE={
  astronomy:{title:"互动演示——轨道与开普勒定律",slider:"轨道大小",hint:"把轨道放宽：行星变慢了。周期按距离的 3/2 次方增长。"},
  climatology:{title:"互动演示——地球的能量平衡",slider:"温室气体",hint:"增加温室气体：逃向太空的热量变少，地表温度升到一个新的平衡。"}};
 Object.keys(DEMO_CHINESE).forEach(function(k){ var d=DEMO_INFO[k],z=DEMO_CHINESE[k]; d.titleZh=z.title; d.sliderZh=z.slider; d.hintZh=z.hint; });
-var PREREQ_CHINESE={
+export const PREREQ_CHINESE={
  "mathematics|High School":"熟练的算术与基础代数；对规律的好奇心。",
  "mathematics|University":"高中的函数与三角学；微积分预备或同等基础。",
  "physics|High School":"代数与基础三角学；不要求先学过物理。",
@@ -201,7 +201,7 @@ var PREREQ_CHINESE={
  "astronomy|University":"高中的物理与数学；建模部分需要微积分。",
  "climatology|High School":"综合科学与读图能力；不要求先学过气候。",
  "climatology|University":"高中的物理与数学；动力学部分需要入门微积分。"};
-var CHAPTERS_CHINESE={
+export const CHAPTERS_CHINESE={
  "mathematics|High School":["核心概念与词汇","关键方法，一步一步来","图像与直观推理","应用与文字题","复习与综合练习"],
  "mathematics|University":["定义与第一性原理","主要定理与推导","技巧与例题","应用与建模","复习与考试风格练习"],
  "physics|High School":["观察现象","模型与它的方程","例题讲解","实验与数据","复习与综合练习"],

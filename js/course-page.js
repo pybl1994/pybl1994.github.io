@@ -4,13 +4,14 @@
    ============================================================ */
 
 import {
-  SUBJECTS, DOCS, DEMO_INFO, PREREQ, CHAPTERS,
+  SUBJECTS, DOCS, DEMO_INFO, PREREQ, CHAPTERS, PREREQ_CHINESE, CHAPTERS_CHINESE,
 } from '../data/courses.js';
 import { currentLanguage, pick, escapeHtml, appState } from './state.js';
 import {
-  subjectName, courseTitle, courseDesc, subjectOf,
+  subjectName, courseTitle, courseDesc, subjectOf, levelName,
 } from './catalogue.js';
-import { showDetail, courseDemoAnimation } from './navigation.js';
+import { showDetail, showCatalog, courseDemoAnimation } from './navigation.js';
+const detail=document.getElementById("detail");
 import { startCourseDemo } from './course-demo.js';
 
 /* ---------- course page ---------- */
