@@ -11,7 +11,7 @@ import { courseDemoAnimation } from './navigation.js';
 /* ---------- per-course demo animations ---------- */
 export function stopCourseDemo(){ if(courseDemoAnimation.raf) cancelAnimationFrame(courseDemoAnimation.raf); courseDemoAnimation.raf=null; }
 export function startCourseDemo(subject,color){
-  stopDemo();
+  stopCourseDemo();
   courseDemoAnimation.t=0; courseDemoAnimation.playing=!prefersReducedMotion; courseDemoAnimation.param=0.5;
   var canvas=document.getElementById("demoCanvas"), ctx=canvas.getContext("2d");
   var playBtn=document.getElementById("playBtn"), slider=document.getElementById("paramSlider");
