@@ -16,6 +16,7 @@ export function initCalculusDemo() {
   var canvas=document.getElementById("featCanvas"); if(!canvas) return;
   var ctx=canvas.getContext("2d");
   var slider=document.getElementById("featSlider"), playBtn=document.getElementById("featPlay");
+  var home=document.getElementById("homeView");
   var readout=document.getElementById("featReadout");
   var nSlider=document.getElementById("featN"), nVal=document.getElementById("featNVal");
   var sliderLabel=document.getElementById("featSliderLabel"), nLabel=document.getElementById("featNLabel");
